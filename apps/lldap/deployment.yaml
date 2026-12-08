@@ -20,7 +20,7 @@ spec:
       enableServiceLinks: false
       containers:
         - name: lldap
-          image: docker.io/lldap/lldap:v0.6.3-alpine
+          image: docker.io/lldap/lldap:v0.6.4-alpine
           imagePullPolicy: IfNotPresent
           env:
             - name: TZ
