@@ -1,0 +1,39 @@
+{{- if not .Values.links }}
+{{- fail "values.links must contain at least one link" }}
+{{- end }}
+{{- range $name, $target := .Values.links }}
+{{- if not (regexMatch "^[a-z0-9-]+$" $name) }}
+{{- fail (printf "link name %q must match ^[a-z0-9-]+$" $name) }}
+{{- end }}
+---
+apiVersion: traefik.io/v1alpha1
+kind: Middleware
+metadata:
+  name: {{ $.Release.Name }}-{{ $name }}
+spec:
+  redirectRegex:
+    regex: ".*"
+    replacement: {{ $target | quote }}
+    permanent: {{ $.Values.permanent }}
+{{- end }}
+---
+apiVersion: traefik.io/v1alpha1
+kind: IngressRoute
+metadata:
+  name: {{ .Release.Name }}
+spec:
+  entryPoints:
+    - websecure
+  routes:
+    {{- range $name, $target := .Values.links }}
+    - match: Host(`{{ $.Values.host }}`) && (Path(`/{{ $name }}`) || Path(`/{{ $name }}/`))
+      kind: Rule
+      middlewares:
+        - name: {{ $.Release.Name }}-{{ $name }}
+      services:
+        # No backend needed: the redirect middleware answers first.
+        - name: noop@internal
+          kind: TraefikService
+    {{- end }}
+  tls:
+    secretName: {{ .Release.Name }}-tls

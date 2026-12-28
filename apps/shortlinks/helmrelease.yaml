@@ -1,0 +1,24 @@
+apiVersion: helm.toolkit.fluxcd.io/v2
+kind: HelmRelease
+metadata:
+  name: shortlinks
+  namespace: shortlinks
+spec:
+  interval: 10m
+  chart:
+    spec:
+      chart: ./charts/shortlinks
+      sourceRef:
+        kind: GitRepository
+        name: flux-system
+        namespace: flux-system
+      # Rebuild on every Git change, so chart edits don't need a version bump.
+      reconcileStrategy: Revision
+  releaseName: shortlinks
+  targetNamespace: shortlinks
+  values:
+    host: icytv.de
+    # https://icytv.de/<name> -> URL
+    links:
+      discord: "https://discord.gg/QZseDHEg8"
+      github: "https://github.com/IcyTv"

@@ -1,0 +1,13 @@
+# Host the short links live on.
+host: icytv.de
+
+# ClusterIssuer used for the TLS certificate of `host`.
+clusterIssuer: letsencrypt-prod-dns01
+
+# Use 301 instead of 302. Browsers cache 301s indefinitely, so changing a
+# target later won't reach people who already followed the old one.
+permanent: false
+
+# name -> target URL. Each entry becomes https://<host>/<name>.
+# Names must match ^[a-z0-9-]+$.
+links: {}

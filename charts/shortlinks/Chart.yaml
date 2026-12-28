@@ -1,0 +1,5 @@
+apiVersion: v2
+name: shortlinks
+description: Short-link redirects (https://<host>/<name>) served directly by Traefik
+type: application
+version: 0.1.0

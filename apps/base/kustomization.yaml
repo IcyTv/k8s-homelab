@@ -11,3 +11,4 @@ resources:
   - smb.yaml
   - traefik.yaml
   - paperless-ngx.yaml
+  - shortlinks.yaml
